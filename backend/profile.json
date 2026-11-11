@@ -1,0 +1,189 @@
+{
+  "chapter": 21,
+  "title": "Construction Project Data Connector",
+  "concept": "Integrating Enterprise Data Sources, APIs and Business Systems",
+  "domain": "Construction",
+  "policy": "Use adapter boundaries, pagination, rate limits, data lineage and source freshness metadata.",
+  "entities": [
+    "Project",
+    "work package",
+    "BIM object",
+    "RFI",
+    "purchase order",
+    "safety record"
+  ],
+  "capabilities": [
+    {
+      "name": "bim_metadata_lookup",
+      "description": "Retrieve the selected project's source-labeled BIM object metadata.",
+      "server": "primary",
+      "output_model": "BIMMetadataResult",
+      "parameter_schema": {"type": "object", "properties": {"include_work_package": {"type": "boolean", "default": true}}, "additionalProperties": false},
+      "example_parameters": {"include_work_package": true}
+    },
+    {
+      "name": "schedule_resource",
+      "description": "Retrieve the work-package schedule reference without inferring dates or critical path.",
+      "server": "primary",
+      "output_model": "ScheduleResourceResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    },
+    {
+      "name": "procurement_status",
+      "description": "Read a synthetic purchase-order reference and state without modifying procurement.",
+      "server": "primary",
+      "output_model": "ProcurementStatusResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    },
+    {
+      "name": "safety_document_retrieval",
+      "description": "Retrieve the source-labeled synthetic safety document reference; no safety determination is made.",
+      "server": "primary",
+      "output_model": "SafetyDocumentResult",
+      "parameter_schema": {"type": "object", "properties": {"include_details": {"type": "boolean", "default": true}}, "additionalProperties": false},
+      "example_parameters": {"include_details": true}
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": true,
+  "workflow": "construction-review",
+  "records": [
+    {
+      "id": "fdc1e664-a794-458b-ac92-c89e0925d292",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Project / synthetic alpha",
+      "kind": "Project",
+      "data": {
+        "project": "Demo civic works",
+        "bim_object": "BIM-ALPHA",
+        "work_package": "WP-101",
+        "purchase_order": {
+          "reference": "PO-DEMO",
+          "state": "pending"
+        },
+        "safety_record": "sandbox-only safety plan"
+      }
+    },
+    {
+      "id": "8f58a746-3e1a-4c39-8b0e-a86cecd56cde",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Project / synthetic beta",
+      "kind": "Project",
+      "data": {
+        "project": "Demo civic works",
+        "bim_object": "BIM-ALPHA",
+        "work_package": "WP-101",
+        "purchase_order": {
+          "reference": "PO-DEMO",
+          "state": "pending"
+        },
+        "safety_record": "sandbox-only safety plan"
+      }
+    },
+    {
+      "id": "4dcb3d31-d8d4-4f37-8c0f-59918e295e3c",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Project / synthetic alpha",
+      "kind": "Project",
+      "data": {
+        "project": "Demo civic works",
+        "bim_object": "BIM-ALPHA",
+        "work_package": "WP-101",
+        "purchase_order": {
+          "reference": "PO-DEMO",
+          "state": "pending"
+        },
+        "safety_record": "sandbox-only safety plan"
+      }
+    },
+    {
+      "id": "109d7464-3858-437a-b001-d6a1d81c3dad",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Project / synthetic beta",
+      "kind": "Project",
+      "data": {
+        "project": "Demo civic works",
+        "bim_object": "BIM-ALPHA",
+        "work_package": "WP-101",
+        "purchase_order": {
+          "reference": "PO-DEMO",
+          "state": "pending"
+        },
+        "safety_record": "sandbox-only safety plan"
+      }
+    }
+  ],
+  "example_parameters": {"include_work_package": true, "include_details": true},
+  "denied_parameters": null,
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "include_work_package": {"type": "boolean", "default": true},
+      "include_details": {"type": "boolean", "default": true}
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string"
+      },
+      "bim_object": {
+        "type": "string"
+      },
+      "work_package": {
+        "type": "string"
+      },
+      "purchase_order": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference",
+          "state"
+        ]
+      },
+      "safety_record": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "project",
+      "bim_object",
+      "work_package",
+      "purchase_order",
+      "safety_record"
+    ]
+  },
+  "ui_port": 5194,
+  "api_port": 8021,
+  "accent": "#9d4c32",
+  "personas": [
+    "Site manager",
+    "project controls analyst",
+    "safety officer"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

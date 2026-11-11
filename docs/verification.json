@@ -1,0 +1,17 @@
+{
+  "chapter": 21,
+  "directory": "CH21_Construction_Project_Data_Connector",
+  "title": "Construction Project Data Connector",
+  "status": "verified-sandbox-companion",
+  "verification_scope": "reliability-v2",
+  "verification_base": "python:3.13-slim",
+  "backend_tests": 32,
+  "frontend_tests": 12,
+  "database_role": "application DML allowed; schema DDL denied",
+  "packaged_without_bind_mounts": "passed",
+  "browser_checks": 18,
+  "screenshots": 17,
+  "verified_at": "2026-11-11T03:14:34.018Z",
+  "duration_seconds": 73,
+  "limits": "Bounded synthetic companion; external integrations and production qualification are not claimed."
+}

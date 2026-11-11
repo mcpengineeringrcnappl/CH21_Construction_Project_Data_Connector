@@ -1,0 +1,15 @@
+
+> mcp-ch21-construction-project-data-connector@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-4jJ7V6
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 117ms
+ ✓ src/learning.test.tsx (10 tests) 275ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  03:13:23
+   Duration  1.15s (environment 34%, setup 22%, tests 20%, transform 15%, import 8%)
+
